@@ -1,0 +1,165 @@
+<!-- Hero Banner -->
+<section id="home" class="hero-section text-center text-white d-flex align-items-center position-relative">
+  <!-- Floating Diyas Animation -->
+  <div class="floating-diyas">
+    <div class="floating-diya">🪔</div>
+    <div class="floating-diya">🪔</div>
+    <div class="floating-diya">🪔</div>
+    <div class="floating-diya">🪔</div>
+    <div class="floating-diya">🪔</div>
+  </div>
+
+  <div class="container hero-content">
+    <h1 class="hero-title festive-title mb-4">दुर्गा पूजा समिति रघुपुर महसौरा </h1>
+    <p class="hero-subtitle lead mb-5">Celebrating the festival of lights and joy with devotion and community spirit</p>
+
+    <!-- Countdown Timer -->
+    <div class="countdown-timer mb-5 fade-in">
+      <h3 class="mb-4 text-white" *ngIf="isCountdownActive">Durga Puja 2026 Countdown</h3>
+      <h3 class="mb-4 text-white" *ngIf="!isCountdownActive">Durga Puja 2025 Completed!</h3>
+      <div class="row justify-content-center" *ngIf="isCountdownActive">
+        <div class="col-auto">
+          <div class="countdown-item bg-white text-dark rounded p-3 mx-2 shadow">
+            <div class="countdown-number display-4 fw-bold text-primary">{{ countdown.days }}</div>
+            <div class="countdown-label">Days</div>
+          </div>
+        </div>
+        <div class="col-auto">
+          <div class="countdown-item bg-white text-dark rounded p-3 mx-2 shadow">
+            <div class="countdown-number display-4 fw-bold text-primary">{{ countdown.hours }}</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+        </div>
+        <div class="col-auto">
+          <div class="countdown-item bg-white text-dark rounded p-3 mx-2 shadow">
+            <div class="countdown-number display-4 fw-bold text-primary">{{ countdown.minutes }}</div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+        </div>
+        <div class="col-auto">
+          <div class="countdown-item bg-white text-dark rounded p-3 mx-2 shadow">
+            <div class="countdown-number display-4 fw-bold text-primary">{{ countdown.seconds }}</div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" *ngIf="!isCountdownActive">
+        <div class="celebration-message bg-white text-dark rounded p-4 shadow">
+          <i class="fas fa-pray fa-3x mb-3 text-primary"></i>
+          <h4 class="fw-bold text-primary">Festival Completed Successfully!</h4>
+          <p class="mb-0">Thank you for joining us in celebrating Durga Puja 2025. Stay tuned for next year's celebrations!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <button class="btn btn-outline-light btn-lg px-5 py-3 fw-bold" (click)="openDonationModal()" aria-label="Make a donation to Durga Puja Samiti">
+      <i class="fas fa-hand-holding-heart me-2"></i>Make a Donation
+    </button>
+  </div>
+</section>
+
+<!-- Festival Highlights Carousel -->
+
+
+<!-- Statistics Section -->
+<section id="stats" class="stats-section py-5 bg-gradient-primary">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-lg-3 col-md-6 mb-4" *ngFor="let stat of festivalStats; let i = index">
+        <div class="stat-card card border-0 shadow-lg h-100 fade-in" [style.animation-delay.ms]="i * 200">
+          <div class="card-body p-4">
+            <div class="stat-icon mb-3">
+              <i [class]="stat.icon" [style.color]="stat.color"></i>
+            </div>
+            <div class="stat-number display-4 fw-bold mb-2" [style.color]="stat.color">{{ stat.number }}</div>
+            <div class="stat-label h5 text-muted">{{ stat.label }}</div>
+            <div class="stat-description small text-muted mt-2">{{ stat.description }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+
+
+<!-- Call to Action Section -->
+<section id="cta" class="cta-section py-5 text-white position-relative overflow-hidden">
+  <div class="cta-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1">🪔</div>
+      <div class="shape shape-2">✨</div>
+      <div class="shape shape-3">🪔</div>
+      <div class="shape shape-4">⭐</div>
+      <div class="shape shape-5">🪔</div>
+    </div>
+  </div>
+
+  <div class="container text-center position-relative">
+    <h2 class="display-4 fw-bold mb-4">Join Our Sacred Celebration</h2>
+    <p class="lead mb-5">Be part of this divine festival and create unforgettable memories with your loved ones</p>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-4 col-md-6 mb-3">
+        <button class="btn btn-outline-light btn-lg w-100 py-3" (click)="openDonationModal()">
+          <i class="fas fa-hand-holding-heart fa-2x me-3"></i>
+          <div>
+            <div class="fw-bold">Make a Donation</div>
+            <small>Support our noble cause</small>
+          </div>
+        </button>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-3">
+        <button class="btn btn-warning btn-lg w-100 py-3" (click)="navigateToEvents()">
+          <i class="fas fa-calendar-alt fa-2x me-3"></i>
+          <div>
+            <div class="fw-bold">View Events</div>
+            <small>Check our schedule</small>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Committee Members Continuous Slider -->
+<section id="committee" class="committee-slider-section py-5 bg-light">
+  <div class="container">
+    <div class="section-title text-center mb-5">
+      <h2 class="fade-in">Our Committee Members</h2>
+      <p class="fade-in">Meet the dedicated team behind Durga Puja Samiti Raghupur Mahsaura</p>
+    </div>
+
+    <!-- Continuous Sliding Container -->
+    <div class="slider-container">
+      <div class="slider-track">
+        <!-- First set of members -->
+        <div class="slide-item" *ngFor="let member of committeeMembers">
+          <div class="member-slide-card">
+            <div class="member-slide-photo-container">
+              <img [src]="member.photo" [alt]="member.name" class="member-slide-photo">
+            </div>
+            <div class="member-slide-info">
+              <h5 class="member-slide-name">{{ member.name }}</h5>
+              <p class="member-slide-role" [attr.data-role]="member.role">{{ member.role }}</p>
+            </div>
+          </div>
+        </div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="slide-item" *ngFor="let member of committeeMembers">
+          <div class="member-slide-card">
+            <div class="member-slide-photo-container">
+              <img [src]="member.photo" [alt]="member.name" class="member-slide-photo">
+            </div>
+            <div class="member-slide-info">
+              <h5 class="member-slide-name">{{ member.name }}</h5>
+              <p class="member-slide-role" [attr.data-role]="member.role">{{ member.role }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

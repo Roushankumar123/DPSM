@@ -1,0 +1,16 @@
+y<section class="committee-members py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Committee Members</h2>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let member of members">
+        <div class="member-card card h-100 shadow-sm border-0">
+          <div class="card-body text-center p-4">
+            <img [src]="member.photo" [alt]="member.name" class="member-photo mb-3">
+            <h5 class="member-name card-title mb-3">{{ member.name }}</h5>
+            <p class="member-role text-muted mb-0" [attr.data-role]="member.role">{{ member.role }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

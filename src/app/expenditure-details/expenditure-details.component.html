@@ -1,0 +1,188 @@
+<section class="expenditure-details-section py-5 bg-light">
+  <div class="container">
+    <div class="section-title text-center mb-5">
+      <h2 class="fade-in">Expenditure Details</h2>
+      <p class="fade-in">Complete financial breakdown of Durga Puja 2025 expenses</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+      <div class="col-lg-3 col-md-6 mb-3" *ngFor="let category of ['puja', 'cultural', 'infrastructure', 'community', 'marketing', 'misc']">
+        <div class="summary-card card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <div class="category-icon mb-2">
+              <i [class]="getCategoryIcon(category)" class="fa-2x" [style.color]="getCategoryColor(category)"></i>
+            </div>
+            <h6 class="category-title text-capitalize">{{ getCategoryName(category) }}</h6>
+            <h4 class="amount mb-0" [style.color]="getCategoryColor(category)">
+              ₹{{ categoryTotals[category] || 0 | number:'1.0-0' }}
+            </h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Expenditure Card -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="total-card card border-0 shadow-lg">
+          <div class="card-body text-center py-4">
+            <h3 class="mb-2">Total Expenditure</h3>
+            <h1 class="total-amount mb-0 text-primary">₹{{ totalExpenditure | number:'1.0-0' }}</h1>
+            <p class="text-muted mb-0">Durga Puja 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="row mb-4">
+      <div class="col-lg-8 mb-3">
+        <div class="filter-buttons">
+          <button class="btn me-2 mb-2" [class.active]="selectedCategory === 'all'"
+                  (click)="filterByCategory('all')">All Categories</button>
+          <button class="btn me-2 mb-2" [class.active]="selectedCategory === 'puja'"
+                  (click)="filterByCategory('puja')">Puja Ceremony</button>
+          <button class="btn me-2 mb-2" [class.active]="selectedCategory === 'cultural'"
+                  (click)="filterByCategory('cultural')">Cultural</button>
+          <button class="btn me-2 mb-2" [class.active]="selectedCategory === 'infrastructure'"
+                  (click)="filterByCategory('infrastructure')">Infrastructure</button>
+          <button class="btn me-2 mb-2" [class.active]="selectedCategory === 'community'"
+                  (click)="filterByCategory('community')">Community</button>
+          <button class="btn me-2 mb-2" [class.active]="selectedCategory === 'marketing'"
+                  (click)="filterByCategory('marketing')">Marketing</button>
+          <button class="btn me-2 mb-2" [class.active]="selectedCategory === 'misc'"
+                  (click)="filterByCategory('misc')">Miscellaneous</button>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-3">
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control" placeholder="Search expenses..."
+                 (input)="onSearchChange($event)" [(ngModel)]="searchTerm">
+          <button class="btn btn-success" (click)="exportToCSV()">
+            <i class="fas fa-download me-1"></i>Export
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expenditure Table -->
+    <div class="card border-0 shadow">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+          <i class="fas fa-list-ul me-2"></i>Detailed Expenditure List
+        </h5>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="border-0">#</th>
+                <th class="border-0">Category</th>
+                <th class="border-0">Item</th>
+                <th class="border-0">Amount</th>
+                <th class="border-0">Date</th>
+                <th class="border-0">Status</th>
+                <th class="border-0">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of filteredExpenditures; let i = index" class="fade-in" [style.animation-delay.ms]="i * 50">
+                <td class="fw-bold">{{ i + 1 }}</td>
+                <td>
+                  <span class="badge" [style.background-color]="getCategoryColor(item.category)">
+                    <i [class]="getCategoryIcon(item.category)" class="me-1"></i>
+                    {{ getCategoryName(item.category) }}
+                  </span>
+                </td>
+                <td class="fw-semibold">{{ item.item }}</td>
+                <td class="fw-bold text-primary">₹{{ item.amount | number:'1.0-0' }}</td>
+                <td>{{ item.date | date:'dd/MM/yyyy' }}</td>
+                <td>
+                  <span class="badge bg-{{ getStatusColor(item.status) }}">
+                    <i [class]="getStatusIcon(item.status)" class="me-1"></i>
+                    {{ item.status | titlecase }}
+                  </span>
+                </td>
+                <td class="text-muted">{{ item.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer bg-light">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0 text-muted">
+              Showing {{ filteredExpenditures.length }} of {{ expenditureData.length }} expenses
+            </p>
+          </div>
+          <div class="col-md-6 text-end">
+            <p class="mb-0 fw-bold">
+              Filtered Total: <span class="text-primary">₹{{ totalExpenditure | number:'1.0-0' }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Financial Summary -->
+    <div class="row mt-4">
+      <div class="col-lg-6 mb-4">
+        <div class="card border-0 shadow">
+          <div class="card-header bg-info text-white">
+            <h6 class="mb-0">
+              <i class="fas fa-chart-pie me-2"></i>Expenditure Breakdown
+            </h6>
+          </div>
+          <div class="card-body">
+            <div class="expense-breakdown">
+              <div class="expense-item d-flex justify-content-between align-items-center py-2 border-bottom"
+                   *ngFor="let category of ['puja', 'cultural', 'infrastructure', 'community', 'marketing', 'misc']">
+                <div class="d-flex align-items-center">
+                  <i [class]="getCategoryIcon(category)" class="me-2" [style.color]="getCategoryColor(category)"></i>
+                  <span class="text-capitalize">{{ getCategoryName(category) }}</span>
+                </div>
+                <div class="text-end">
+                  <div class="fw-bold">₹{{ categoryTotals[category] || 0 | number:'1.0-0' }}</div>
+                  <small class="text-muted">{{ ((categoryTotals[category] || 0) / totalExpenditure * 100).toFixed(1) }}%</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="card border-0 shadow">
+          <div class="card-header bg-success text-white">
+            <h6 class="mb-0">
+              <i class="fas fa-info-circle me-2"></i>Financial Notes
+            </h6>
+          </div>
+          <div class="card-body">
+            <div class="financial-notes">
+              <div class="note-item mb-3">
+                <h6 class="text-primary">Budget Allocation</h6>
+                <p class="mb-0 small">Total budget of ₹10,00,000 was allocated for Durga Puja 2025 celebrations.</p>
+              </div>
+              <div class="note-item mb-3">
+                <h6 class="text-primary">Funding Sources</h6>
+                <p class="mb-0 small">Funds raised through donations, community contributions, and sponsorships.</p>
+              </div>
+              <div class="note-item mb-3">
+                <h6 class="text-primary">Transparency</h6>
+                <p class="mb-0 small">All expenses are documented and available for community review.</p>
+              </div>
+              <div class="note-item">
+                <h6 class="text-primary">Future Planning</h6>
+                <p class="mb-0 small">Data helps in better budget planning for upcoming festivals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

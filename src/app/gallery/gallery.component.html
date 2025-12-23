@@ -1,0 +1,54 @@
+<section class="gallery-section py-5 bg-light">
+  <div class="container">
+    <div class="section-title text-center mb-5">
+      <h2 class="fade-in">Festival Gallery</h2>
+      <p class="fade-in">Capturing the divine moments and celebrations of Durga Puja</p>
+    </div>
+
+    <!-- Gallery Filter Buttons -->
+    <div class="text-center mb-4">
+      <button class="btn btn-outline-primary me-2 mb-2" (click)="filterGallery('all')" [class.active]="activeFilter === 'all'">All</button>
+      <button class="btn btn-outline-primary me-2 mb-2" (click)="filterGallery('puja')" [class.active]="activeFilter === 'puja'">Puja Ceremony</button>
+      <button class="btn btn-outline-primary me-2 mb-2" (click)="filterGallery('cultural')" [class.active]="activeFilter === 'cultural'">Cultural</button>
+      <button class="btn btn-outline-primary me-2 mb-2" (click)="filterGallery('community')" [class.active]="activeFilter === 'community'">Community</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="row g-3">
+      <div class="col-lg-4 col-md-6" *ngFor="let image of filteredImages; let i = index">
+        <div class="gallery-item fade-in" [style.animation-delay.ms]="i * 100" (click)="openLightbox(image)">
+          <div class="gallery-image-container">
+            <img [src]="image.src" [alt]="image.title" class="gallery-image img-fluid">
+            <div class="gallery-overlay">
+              <div class="gallery-info">
+                <h5 class="gallery-title">{{ image.title }}</h5>
+                <p class="gallery-description">{{ image.description }}</p>
+                <i class="fas fa-search-plus fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-modal" *ngIf="selectedImage" (click)="closeLightbox()" [style.display]="selectedImage ? 'flex' : 'none'">
+  <div class="lightbox-content" (click)="$event.stopPropagation()">
+    <button class="lightbox-close" (click)="closeLightbox()" aria-label="Close lightbox">
+      <i class="fas fa-times"></i>
+    </button>
+    <button class="lightbox-nav lightbox-prev" (click)="navigateImage(-1)" aria-label="Previous image">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="lightbox-nav lightbox-next" (click)="navigateImage(1)" aria-label="Next image">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+    <img [src]="selectedImage.src" [alt]="selectedImage.title" class="lightbox-image">
+    <div class="lightbox-caption">
+      <h4>{{ selectedImage.title }}</h4>
+      <p>{{ selectedImage.description }}</p>
+    </div>
+  </div>
+</div>

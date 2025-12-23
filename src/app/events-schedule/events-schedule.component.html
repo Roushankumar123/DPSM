@@ -1,0 +1,76 @@
+<section id="events" class="section diya-decoration">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="fade-in">Durga Puja Events Schedule</h2>
+      <p class="fade-in">Join us for divine celebrations and cultural festivities</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6 col-xl-4" *ngFor="let event of events; let i = index">
+        <div class="card h-100 fade-in" [style.animation-delay.ms]="i * 150" (click)="openModal(event)" style="cursor: pointer;" tabindex="0" role="button" [attr.aria-label]="'View details for ' + event.name">
+          <div class="card-header text-center">
+            <i class="fas fa-calendar-alt fa-2x mb-2 text-primary"></i>
+            <span class="badge bg-primary me-2">{{ event.day }}</span>
+            <span class="text-muted">{{ event.date }}</span>
+          </div>
+          <div class="card-body p-4">
+            <h5 class="card-title mb-2 fw-bold">{{ event.name }}</h5>
+            <p class="mb-2"><i class="fas fa-clock me-2 text-primary"></i>{{ event.time }}</p>
+            <p class="card-text">{{ event.description }}</p>
+            <p class="text-muted mb-0"><i class="fas fa-map-marker-alt me-2 text-primary"></i>{{ event.location }}</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <button class="btn btn-primary btn-sm w-100" [attr.aria-label]="'View details for ' + event.name">
+              <i class="fas fa-eye me-2"></i>View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Event Details Modal -->
+<div class="modal fade" [class.show]="selectedEvent" [style.display]="selectedEvent ? 'block' : 'none'" tabindex="-1" *ngIf="selectedEvent" role="dialog" [attr.aria-labelledby]="'eventModalLabel'" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, var(--puja-red), var(--puja-gold));">
+        <h5 class="modal-title fw-bold" id="eventModalLabel">
+          <i class="fas fa-calendar-alt me-2"></i>{{ selectedEvent.name }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()" aria-label="Close modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center">
+                <i class="fas fa-calendar-day fa-3x text-primary mb-3"></i>
+                <h6 class="fw-bold mb-3">{{ selectedEvent.day }}</h6>
+                <p class="mb-2"><strong class="text-primary">📅 Date:</strong> {{ selectedEvent.date }}</p>
+                <p class="mb-2"><strong class="text-primary">⏰ Time:</strong> {{ selectedEvent.time }}</p>
+                <p class="mb-0"><strong class="text-primary">📍 Location:</strong> {{ selectedEvent.location }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <h6 class="text-muted mb-3">{{ selectedEvent.description }}</h6>
+                <p class="mb-0">{{ selectedEvent.details }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">
+          <i class="fas fa-times me-2"></i>Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="selectedEvent" (click)="closeModal()"></div>

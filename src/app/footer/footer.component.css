@@ -1,0 +1,50 @@
+/* Footer Component Styles */
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1030;
+  background: linear-gradient(135deg, var(--puja-red), var(--puja-gold));
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  margin-top: auto;
+}
+
+.footer-section {
+  padding: 15px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.footer-section:hover {
+  transform: translateY(-3px);
+}
+
+.hover-link {
+  transition: all 0.3s ease;
+  padding: 5px 0;
+  border-radius: 5px;
+}
+
+.hover-link:hover {
+  background-color: rgba(255, 193, 7, 0.1);
+  padding-left: 10px;
+  color: var(--puja-gold) !important;
+}
+
+.copyright-section {
+  position: relative;
+}
+
+.copyright-section::before {
+  content: '🪔 🪔 🪔';
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  opacity: 0.3;
+  letter-spacing: 8px;
+}

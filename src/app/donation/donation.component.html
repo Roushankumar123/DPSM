@@ -1,0 +1,121 @@
+<section id="donation" class="section diya-decoration">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="fade-in">Support Durga Puja Samiti</h2>
+      <p class="fade-in">Your generous donations help us celebrate this sacred festival and serve our community</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card shadow-lg border-0 fade-in" style="border-radius: 20px; overflow: hidden;">
+          <div class="card-header text-center py-4 text-white" style="background: linear-gradient(135deg, var(--puja-red), var(--puja-gold));">
+            <i class="fas fa-hand-holding-heart fa-2x mb-3"></i>
+            <h2 class="mb-2 fw-bold">Make a Donation</h2>
+            <p class="mb-0 opacity-75">Contribute to the divine celebrations and community service</p>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+            <div class="row g-4">
+              <!-- UPI QR Code Section -->
+              <div class="col-md-6">
+                <div class="text-center">
+                  <h4 class="mb-3 fw-bold" style="color: var(--puja-red);">
+                    <i class="fas fa-mobile-alt me-2"></i>Scan & Pay with UPI
+                  </h4>
+                  <div class="qr-code-container mb-3 p-3 bg-light rounded-3 shadow-sm">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=durgapujasamiti@upi&pn=Durga%20Puja%20Samiti&am=100&cu=INR"
+                         alt="UPI QR Code for Durga Puja Samiti donation"
+                         class="qr-code img-fluid rounded shadow"
+                         style="max-width: 200px; border: 4px solid var(--puja-gold);">
+                  </div>
+                  <p class="text-muted mb-2 fw-bold">UPI ID: durgapujasamiti@upi</p>
+                  <small class="text-muted">Scan with any UPI app (Paytm, Google Pay, PhonePe, etc.)</small>
+                </div>
+              </div>
+
+              <!-- Bank Details Section -->
+              <div class="col-md-6">
+                <div class="bank-details">
+                  <h4 class="mb-3 fw-bold" style="color: var(--puja-red);">
+                    <i class="fas fa-university me-2"></i>Bank Transfer Details
+                  </h4>
+                  <div class="card border-0 shadow-sm mb-3" style="border-left: 4px solid var(--puja-red);">
+                    <div class="card-body">
+                      <div class="row g-3">
+                        <div class="col-sm-4"><strong class="text-primary">🏦 Bank Name:</strong></div>
+                        <div class="col-sm-8">State Bank of India</div>
+
+                        <div class="col-sm-4"><strong class="text-primary">👤 Account Name:</strong></div>
+                        <div class="col-sm-8">Durga Puja Samiti</div>
+
+                        <div class="col-sm-4"><strong class="text-primary">💳 Account No:</strong></div>
+                        <div class="col-sm-8 d-flex align-items-center">
+                          <span class="account-number fw-bold me-2">123456789012</span>
+                          <button class="btn btn-sm btn-outline-primary" (click)="copyToClipboard('123456789012')" aria-label="Copy account number">
+                            <i class="fas fa-copy"></i>
+                          </button>
+                        </div>
+
+                        <div class="col-sm-4"><strong class="text-primary">🔢 IFSC Code:</strong></div>
+                        <div class="col-sm-8 d-flex align-items-center">
+                          <span class="ifsc-code fw-bold me-2">SBIN0001234</span>
+                          <button class="btn btn-sm btn-outline-primary" (click)="copyToClipboard('SBIN0001234')" aria-label="Copy IFSC code">
+                            <i class="fas fa-copy"></i>
+                          </button>
+                        </div>
+
+                        <div class="col-sm-4"><strong class="text-primary">🏢 Branch:</strong></div>
+                        <div class="col-sm-8">Main Branch, Kolkata</div>
+                      </div>
+                    </div>
+                  </div>
+
+                
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="trust-indicators text-center mt-5 pt-4 border-top border-2" style="border-color: var(--puja-gold) !important;">
+              <h5 class="mb-4 fw-bold" style="color: var(--puja-red);">
+                <i class="fas fa-star me-2"></i>Why Donate to Us?
+              </h5>
+              <div class="row g-4">
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm h-100 fade-in">
+                    <div class="card-body text-center p-4">
+                      <i class="fas fa-shield-alt fa-3x mb-3" style="color: var(--puja-red);"></i>
+                      <h6 class="fw-bold mb-2">100% Secure</h6>
+                      <small class="text-muted">Your donations are processed securely through verified channels</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm h-100 fade-in" style="animation-delay: 0.2s;">
+                  <div class="card-body text-center p-4">
+                    <i class="fas fa-heart fa-3x mb-3" style="color: var(--puja-red);"></i>
+                    <h6 class="fw-bold mb-2">Direct Impact</h6>
+                    <small class="text-muted">Funds go directly to festival celebrations and community service</small>
+                  </div>
+                </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm h-100 fade-in" style="animation-delay: 0.4s;">
+                  <div class="card-body text-center p-4">
+                    <i class="fas fa-users fa-3x mb-3" style="color: var(--puja-red);"></i>
+                    <h6 class="fw-bold mb-2">Community Driven</h6>
+                    <small class="text-muted">Managed by dedicated community members with transparency</small>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tax Exemption Note -->
+           
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,100 @@
+<section id="gallery" class="section diya-decoration">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="fade-in">Photo Gallery</h2>
+      <p class="fade-in">Capturing the divine moments and festive celebrations</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="filter-buttons text-center mb-5 fade-in">
+      <button
+        *ngFor="let category of categories"
+        class="btn me-2 mb-2 px-4 py-2"
+        [class.active]="selectedCategory === category"
+        (click)="filterByCategory(category)"
+        [attr.aria-label]="'Filter by ' + category">
+        <i class="fas fa-tag me-2"></i>{{ category }}
+      </button>
+    </div>
+
+    <!-- Image Grid -->
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3" *ngFor="let image of filteredImages; trackBy: trackByImageId; let i = index">
+        <div class="card border-0 shadow-sm fade-in" [style.animation-delay.ms]="i * 100" (click)="openModal(image)" style="cursor: pointer;" tabindex="0" role="button" [attr.aria-label]="'View ' + image.title">
+          <div class="gallery-item position-relative overflow-hidden rounded">
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              class="gallery-image w-100"
+              loading="lazy"
+              [attr.data-src]="image.src">
+            <div class="gallery-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-3">
+              <h6 class="gallery-title text-white fw-bold mb-2">{{ image.title }}</h6>
+              <span class="badge bg-primary align-self-start">{{ image.category }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="text-center py-5 fade-in" *ngIf="filteredImages.length === 0">
+      <div class="card border-0 shadow-sm p-5">
+        <i class="fas fa-images fa-4x text-muted mb-3"></i>
+        <p class="text-muted fs-5">No images found in this category.</p>
+        <button class="btn btn-primary" (click)="filterByCategory('All')">Show All Images</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Image Modal -->
+<div class="modal fade" [class.show]="selectedImage" [style.display]="selectedImage ? 'block' : 'none'" tabindex="-1" *ngIf="selectedImage" role="dialog" [attr.aria-labelledby]="'galleryModalLabel'" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header border-0 bg-dark text-white">
+        <h5 class="modal-title fw-bold" id="galleryModalLabel">
+          <i class="fas fa-image me-2"></i>{{ selectedImage.title }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()" aria-label="Close gallery modal"></button>
+      </div>
+      <div class="modal-body p-0 text-center position-relative">
+        <img [src]="selectedImage.src" [alt]="selectedImage.alt" class="modal-image w-100">
+
+        <!-- Navigation Arrows -->
+        <button
+          class="nav-arrow nav-arrow-left position-absolute top-50 start-0 translate-middle-y btn btn-dark btn-lg rounded-circle shadow"
+          (click)="prevImage()"
+          [disabled]="currentIndex === 0"
+          [attr.aria-label]="'Previous image'"
+          style="width: 50px; height: 50px; margin-left: 20px;">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button
+          class="nav-arrow nav-arrow-right position-absolute top-50 end-0 translate-middle-y btn btn-dark btn-lg rounded-circle shadow"
+          (click)="nextImage()"
+          [disabled]="currentIndex === filteredImages.length - 1"
+          [attr.aria-label]="'Next image'"
+          style="width: 50px; height: 50px; margin-right: 20px;">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Image Counter -->
+        <div class="image-counter position-absolute bottom-0 end-0 bg-dark text-white px-3 py-2 rounded-top">
+          {{ currentIndex + 1 }} / {{ filteredImages.length }}
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-between">
+        <span class="badge bg-primary fs-6 px-3 py-2">{{ selectedImage.category }}</span>
+        <div>
+          <button type="button" class="btn btn-outline-secondary me-2" (click)="closeModal()">
+            <i class="fas fa-times me-2"></i>Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="selectedImage" (click)="closeModal()"></div>

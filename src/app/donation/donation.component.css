@@ -1,0 +1,137 @@
+.donation-section {
+  min-height: 100vh;
+  padding: 4rem 0;
+}
+
+.donation-card {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+  border: none !important;
+}
+
+.qr-code {
+  transition: transform 0.3s ease;
+}
+
+.qr-code:hover {
+  transform: scale(1.05);
+}
+
+.amount-btn {
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.amount-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.amount-btn.active {
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: white !important;
+}
+
+.account-number, .ifsc-code {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  color: #dc3545;
+}
+
+.trust-item {
+  padding: 1rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.trust-item:hover {
+  transform: translateY(-3px);
+}
+
+.trust-item i {
+  margin-bottom: 0.5rem;
+}
+
+.trust-item h6 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.tax-note {
+  font-size: 0.9rem;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-primary:hover {
+  background-color: #c82333;
+  border-color: #bd2130;
+}
+
+.btn-outline-primary {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.btn-outline-primary:hover {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .donation-section {
+    padding: 2rem 0;
+  }
+
+  .donation-card .card-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .qr-code-container {
+    margin-bottom: 2rem;
+  }
+
+  .amount-buttons {
+    justify-content: center;
+  }
+
+  .amount-btn {
+    flex: 0 0 auto;
+    width: 80px;
+  }
+
+  .trust-indicators .col-md-4 {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .donation-card .card-header {
+    padding: 2rem 1rem;
+  }
+
+  .donation-card .card-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .upi-section h4, .bank-details h4 {
+    font-size: 1.25rem;
+  }
+
+  .qr-code {
+    max-width: 150px;
+  }
+
+  .amount-btn {
+    width: 70px;
+    font-size: 0.9rem;
+  }
+}
